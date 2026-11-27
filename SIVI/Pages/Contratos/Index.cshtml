@@ -1,0 +1,54 @@
+@page
+@model SIVI.Pages.Contratos.IndexModel
+
+@{
+    ViewData["Title"] = "Contratos";
+}
+
+<h1>Contratos</h1>
+
+<p>
+    <a asp-page="Create">Criar novo</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Contrato[0].Imovel)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Contrato[0].NomeLocatario)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Contrato[0].DataInicio)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Contrato[0].DataTermino)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Contrato) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Imovel.Endereco)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NomeLocatario)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DataInicio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DataTermino)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Editar</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Detalhes</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Excluir</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

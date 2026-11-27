@@ -1,0 +1,47 @@
+@page
+@model SIVI.Pages.ItensVistoria.EditModel
+
+@{
+    ViewData["Title"] = "Editar";
+}
+
+<h1>Editar</h1>
+
+<h4>@Html.DisplayFor(model => model.ItemVistoria.Ambiente.Nome) / @Html.DisplayFor(model => model.ItemVistoria.TipoItem.Nome)</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ItemVistoria.Id" />
+            <div class="form-group">
+                <label asp-for="ItemVistoria.Estado" class="control-label"></label>
+                <select asp-for="ItemVistoria.Estado" class="form-control" asp-items="Html.GetEnumSelectList<EstadoConservacao>()">
+                    <option value="">-</option>
+                </select>
+                <span asp-validation-for="ItemVistoria.Estado" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="ItemVistoria.Ausente" /> @Html.DisplayNameFor(model => model.ItemVistoria.Ausente)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="ItemVistoria.Observacao" class="control-label"></label>
+                <input asp-for="ItemVistoria.Observacao" class="form-control" />
+                <span asp-validation-for="ItemVistoria.Observacao" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Salvar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="/Vistorias/Details" asp-route-id="@Model.ItemVistoria.VistoriaId">Voltar para a vistoria</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,63 @@
+@page
+@model SIVI.Pages.Comparacoes.IndexModel
+
+@{
+    ViewData["Title"] = "Laudos";
+}
+
+<h1>Laudos</h1>
+
+<p>O laudo é gerado pelo botão Processar comparação, na página de detalhes do contrato.</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Comparacao[0].Contrato)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Comparacao[0].DataProcessamento)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Comparacao[0].DuracaoContratoMeses)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Comparacao[0].Administrador)
+            </th>
+            <th>
+                Divergências
+            </th>
+            <th>
+                Danos
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Comparacao) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Contrato.NomeLocatario)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DataProcessamento)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DuracaoContratoMeses)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Administrador.Nome)
+            </td>
+            <td>
+                @item.Divergencias.Count
+            </td>
+            <td>
+                @item.TotalDeDanos()
+            </td>
+            <td>
+                <a asp-page="./Details" asp-route-id="@item.Id">Detalhes</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Excluir</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

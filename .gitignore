@@ -1,0 +1,22 @@
+# build do .NET
+bin/
+obj/
+*.user
+*.suo
+
+# Visual Studio
+.vs/
+
+# segredos, nunca versionar
+.env
+.env.*
+secrets.json
+*.pfx
+*.key
+
+# sistema operacional
+Thumbs.db
+.DS_Store
+
+# guia pessoal
+README.md

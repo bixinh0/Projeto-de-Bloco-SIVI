@@ -1,0 +1,52 @@
+@page
+@model SIVI.Pages.Ambientes.IndexModel
+
+@{
+    ViewData["Title"] = "Ambientes";
+}
+
+<h1>Ambientes</h1>
+
+<p>
+    <a asp-page="Create">Criar novo</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Imóvel
+            </th>
+            <th>
+                Ambientes
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var imovel in Model.Imovel) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => imovel.Endereco)
+            </td>
+            <td>
+@if (imovel.Ambientes.Count == 0) {
+                <span class="text-muted">Nenhum ambiente cadastrado</span>
+}
+                <ul class="mb-0">
+@foreach (var ambiente in imovel.Ambientes.OrderBy(a => a.Id)) {
+                    <li>
+                        @Html.DisplayFor(modelItem => ambiente.Nome)
+                        (<a asp-page="./Edit" asp-route-id="@ambiente.Id">Editar</a> |
+                        <a asp-page="./Details" asp-route-id="@ambiente.Id">Detalhes</a> |
+                        <a asp-page="./Delete" asp-route-id="@ambiente.Id">Excluir</a>)
+                    </li>
+}
+                </ul>
+            </td>
+            <td>
+                <a asp-page="./Create" asp-route-imovelId="@imovel.Id">Adicionar ambiente</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,39 @@
+@page
+@model SIVI.Pages.Vistorias.EditModel
+
+@{
+    ViewData["Title"] = "Editar";
+}
+
+<h1>Editar</h1>
+
+<h4>Vistoria de @Html.DisplayFor(model => model.Vistoria.Tipo), contrato de @Html.DisplayFor(model => model.Vistoria.Contrato.NomeLocatario)</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Vistoria.Id" />
+            <div class="form-group">
+                <label asp-for="Vistoria.DataRealizacao" class="control-label"></label>
+                <input asp-for="Vistoria.DataRealizacao" class="form-control" />
+                <span asp-validation-for="Vistoria.DataRealizacao" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Vistoria.VistoriadorId" class="control-label"></label>
+                <select asp-for="Vistoria.VistoriadorId" class ="form-control" asp-items="ViewBag.VistoriadorId"></select>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Salvar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Voltar para a lista</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

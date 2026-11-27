@@ -1,0 +1,39 @@
+@page
+@model SIVI.Pages.Imoveis.DetailsModel
+
+@{
+    ViewData["Title"] = "Detalhes";
+}
+
+<h1>Detalhes</h1>
+
+<div>
+    <h4>Imóvel</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Imovel.Endereco)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Imovel.Endereco)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Imovel.Tipo)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Imovel.Tipo)
+        </dd>
+    </dl>
+
+    <h4>Ambientes</h4>
+    <ul>
+@foreach (var ambiente in Model.Imovel.Ambientes.OrderBy(a => a.Id)) {
+        <li>@ambiente.Nome</li>
+}
+    </ul>
+    <p><a asp-page="/Ambientes/Create" asp-route-imovelId="@Model.Imovel.Id">Adicionar ambiente</a></p>
+</div>
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.Imovel.Id">Editar</a> |
+    <a asp-page="./Index">Voltar para a lista</a>
+</div>

@@ -1,0 +1,47 @@
+@page
+@model SIVI.Pages.Vistorias.CreateModel
+
+@{
+    ViewData["Title"] = "Criar";
+}
+
+<h1>Criar</h1>
+
+<h4>Vistoria</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Vistoria.ContratoId" class="control-label"></label>
+                <select asp-for="Vistoria.ContratoId" class ="form-control" asp-items="ViewBag.ContratoId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="Vistoria.Tipo" class="control-label"></label>
+                <select asp-for="Vistoria.Tipo" class="form-control" asp-items="Html.GetEnumSelectList<TipoVistoria>()"></select>
+                <span asp-validation-for="Vistoria.Tipo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Vistoria.DataRealizacao" class="control-label"></label>
+                <input asp-for="Vistoria.DataRealizacao" class="form-control" />
+                <span asp-validation-for="Vistoria.DataRealizacao" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Vistoria.VistoriadorId" class="control-label"></label>
+                <select asp-for="Vistoria.VistoriadorId" class ="form-control" asp-items="ViewBag.VistoriadorId"></select>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Criar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Voltar para a lista</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

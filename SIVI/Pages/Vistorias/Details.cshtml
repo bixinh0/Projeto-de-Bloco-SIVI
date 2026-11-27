@@ -1,0 +1,114 @@
+@page
+@model SIVI.Pages.Vistorias.DetailsModel
+
+@{
+    ViewData["Title"] = "Detalhes";
+    var itens = Model.Vistoria.Itens.OrderBy(i => i.AmbienteId).ThenBy(i => i.Id).ToList();
+}
+
+<h1>Detalhes</h1>
+
+<div>
+    <h4>Vistoria</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Vistoria.Contrato)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Vistoria.Contrato.NomeLocatario)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Vistoria.Tipo)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Vistoria.Tipo)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Vistoria.DataRealizacao)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Vistoria.DataRealizacao)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Vistoria.Vistoriador)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Vistoria.Vistoriador.Nome)
+        </dd>
+        <dt class = "col-sm-2">
+            Pendentes
+        </dt>
+        <dd class = "col-sm-10">
+            @Model.Vistoria.TotalPendentes() de @itens.Count
+        </dd>
+    </dl>
+
+    <h4>Itens</h4>
+@if (Model.Vistoria.Tipo == TipoVistoria.Saida) {
+    @* Vistoria de saída: a lista veio da entrada, só escolher a condição de cada item. *@
+    <form method="post" asp-page-handler="SalvarCondicoes" asp-route-id="@Model.Vistoria.Id">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Ambiente</th>
+                    <th>Item</th>
+                    <th>Na entrada</th>
+                    <th>Condição na saída</th>
+                    <th>Observação</th>
+                </tr>
+            </thead>
+            <tbody>
+@for (int i = 0; i < itens.Count; i++) {
+                <tr>
+                    <td>@itens[i].Ambiente.Nome</td>
+                    <td>@itens[i].TipoItem.Nome</td>
+                    <td>@Model.SituacaoNaEntrada(itens[i])</td>
+                    <td>
+                        <input type="hidden" name="Condicoes[@i].ItemId" value="@itens[i].Id" />
+                        <select name="Condicoes[@i].Condicao" class="form-control" asp-items="Model.OpcoesCondicao(itens[i])"></select>
+                    </td>
+                    <td>
+                        <input name="Condicoes[@i].Observacao" value="@itens[i].Observacao" class="form-control" />
+                    </td>
+                </tr>
+}
+            </tbody>
+        </table>
+        <input type="submit" value="Salvar condições" class="btn btn-primary" />
+    </form>
+} else {
+    @* Vistoria de entrada: os itens são lançados um por um. *@
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Ambiente</th>
+                <th>Item</th>
+                <th>Estado</th>
+                <th>Observação</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+@foreach (var item in itens) {
+            <tr>
+                <td>@item.Ambiente.Nome</td>
+                <td>@item.TipoItem.Nome</td>
+                <td>@item.TextoSituacao()</td>
+                <td>@item.Observacao</td>
+                <td>
+                    <a asp-page="/ItensVistoria/Edit" asp-route-id="@item.Id">Editar</a> |
+                    <a asp-page="/ItensVistoria/Delete" asp-route-id="@item.Id">Excluir</a>
+                </td>
+            </tr>
+}
+        </tbody>
+    </table>
+    <p><a asp-page="/ItensVistoria/Create" asp-route-vistoriaId="@Model.Vistoria.Id">Adicionar item</a></p>
+}
+</div>
+<div class="mt-3">
+    <a asp-page="./Edit" asp-route-id="@Model.Vistoria.Id">Editar</a> |
+    <a asp-page="/Contratos/Details" asp-route-id="@Model.Vistoria.ContratoId">Voltar para o contrato</a> |
+    <a asp-page="./Index">Voltar para a lista</a>
+</div>

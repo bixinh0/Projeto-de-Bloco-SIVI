@@ -1,0 +1,76 @@
+@page
+@model SIVI.Pages.Comparacoes.DetailsModel
+
+@{
+    ViewData["Title"] = "Laudo";
+}
+
+<h1>Laudo</h1>
+
+<div>
+    <h4>Comparação entre a vistoria de entrada e a de saída</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Comparacao.Contrato)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Comparacao.Contrato.NomeLocatario)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Comparacao.DataProcessamento)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Comparacao.DataProcessamento)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Comparacao.DuracaoContratoMeses)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Comparacao.DuracaoContratoMeses)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Comparacao.Administrador)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Comparacao.Administrador.Nome)
+        </dd>
+        <dt class = "col-sm-2">
+            Resultado
+        </dt>
+        <dd class = "col-sm-10">
+            @Model.Comparacao.Divergencias.Count divergências:
+            @Model.Comparacao.TotalDeDesgastes() de desgaste natural e @Model.Comparacao.TotalDeDanos() de dano
+        </dd>
+    </dl>
+
+    <h4>Divergências</h4>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Ambiente</th>
+                <th>Item</th>
+                <th>Entrada</th>
+                <th>Saída</th>
+                <th>Classificação</th>
+                <th>Justificativa</th>
+            </tr>
+        </thead>
+        <tbody>
+@foreach (var item in Model.Comparacao.Divergencias.OrderBy(d => d.Id)) {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Ambiente)</td>
+                <td>@Html.DisplayFor(modelItem => item.Item)</td>
+                <td>@Html.DisplayFor(modelItem => item.EstadoEntrada)</td>
+                <td>@Html.DisplayFor(modelItem => item.EstadoSaida)</td>
+                <td>@Html.DisplayFor(modelItem => item.Classificacao)</td>
+                <td>@Html.DisplayFor(modelItem => item.Justificativa)</td>
+            </tr>
+}
+        </tbody>
+    </table>
+</div>
+<div>
+    <a asp-page="/Contratos/Details" asp-route-id="@Model.Comparacao.ContratoId">Voltar para o contrato</a> |
+    <a asp-page="./Index">Voltar para a lista</a>
+</div>

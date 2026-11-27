@@ -1,0 +1,42 @@
+@page
+@model SIVI.Pages.TiposItem.IndexModel
+
+@{
+    ViewData["Title"] = "Tipos de item";
+}
+
+<h1>Tipos de item</h1>
+
+<p>
+    <a asp-page="Create">Criar novo</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.TipoItem[0].Nome)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TipoItem[0].VidaUtilMeses)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.TipoItem) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nome)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.VidaUtilMeses)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Editar</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Detalhes</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Excluir</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

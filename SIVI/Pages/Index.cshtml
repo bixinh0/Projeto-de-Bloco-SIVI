@@ -1,0 +1,22 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="text-center">
+    <h1 class="display-4">SIVI</h1>
+    <p>Sistema de Vistoria de Imóveis Locados</p>
+</div>
+
+<h4>Como usar</h4>
+<ol>
+    <li>Cadastre o imóvel em <a asp-page="/Imoveis/Index">Imóveis</a> e os cômodos em <a asp-page="/Ambientes/Index">Ambientes</a>.</li>
+    <li>Confira a vida útil de cada item em <a asp-page="/TiposItem/Index">Tipos de item</a>.</li>
+    <li>Crie o contrato em <a asp-page="/Contratos/Index">Contratos</a>.</li>
+    <li>Nos detalhes do contrato, registre a vistoria de entrada e lance os itens.</li>
+    <li>Registre a vistoria de saída. Ela já vem com os itens da entrada: escolha a condição de cada um.</li>
+    <li>Volte ao contrato e clique em <b>Processar comparação</b> para gerar o laudo.</li>
+</ol>
+
+<p>O contrato do Marcos Oliveira já vem pronto com as duas vistorias, para testar a comparação direto.</p>

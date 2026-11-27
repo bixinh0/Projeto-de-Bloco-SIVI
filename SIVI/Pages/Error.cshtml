@@ -1,0 +1,9 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Erro";
+}
+
+<h1 class="text-danger">Algo deu errado</h1>
+<p>Não foi possível concluir a operação. Volte para o início e tente de novo.</p>
+<a class="btn btn-primary" asp-page="/Index">Voltar ao início</a>

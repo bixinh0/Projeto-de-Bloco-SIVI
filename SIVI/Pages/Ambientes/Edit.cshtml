@@ -1,0 +1,39 @@
+@page
+@model SIVI.Pages.Ambientes.EditModel
+
+@{
+    ViewData["Title"] = "Editar";
+}
+
+<h1>Editar</h1>
+
+<h4>Ambiente</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Ambiente.Id" />
+            <div class="form-group">
+                <label asp-for="Ambiente.ImovelId" class="control-label"></label>
+                <select asp-for="Ambiente.ImovelId" class ="form-control" asp-items="ViewBag.ImovelId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="Ambiente.Nome" class="control-label"></label>
+                <input asp-for="Ambiente.Nome" class="form-control" />
+                <span asp-validation-for="Ambiente.Nome" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Salvar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Voltar para a lista</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
